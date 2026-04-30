@@ -7,8 +7,8 @@
     {
       "name": "paper-writer",
       "source": {
-        "source": "github",
-        "repo": "Nugkta/paper-writer"
+        "source": "url",
+        "url": "https://github.com/Nugkta/paper-writer.git"
       },
       "description": "Personal Claude Code plugin for academic paper writing in ML / computational biology. 9 skills + 5 thin agents + 5 commands."
     }
