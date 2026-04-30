@@ -2,7 +2,9 @@
   "name": "paper-writer",
   "version": "0.2.0",
   "description": "Personal academic paper-writing pipeline (brainstorm → outline → draft → review → polish) for ML / computational biology venues. Skill-driven architecture: 9 skills hold the procedures, 5 thin agent wrappers, 5 command shortcuts. Opus-by-default. LaTeX from draft onward; markdown earlier. Web research enabled with citation-verification discipline. Repo write requires per-action user confirmation.",
-  "author": "Hanlin Xiao",
+  "author": {
+    "name": "Hanlin Xiao"
+  },
   "homepage": "https://github.com/Nugkta/paper-writer",
   "repository": "https://github.com/Nugkta/paper-writer",
   "license": "MIT"
