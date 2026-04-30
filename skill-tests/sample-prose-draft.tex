@@ -1,0 +1,29 @@
+% Sample prose draft fixture for prose-editing-discipline skill test.
+% Excerpt from the Methods + Results section of a transformer-for-BGC-classification paper.
+
+\section{Methods}
+\label{sec:methods}
+
+We trained a 6-layer transformer encoder on Pfam-tokenized biosynthetic gene clusters from the MIBiG~3.1 corpus, using a learnable softmax temperature $\tau$ to calibrate class logits.
+% AUTHOR-VOICE: keep wording
+The architecture is small on purpose: bigger models memorize MIBiG faster than they generalize, and we are not in the business of building leaderboard ornaments.
+
+It is important to note that the the input to the encoder is a sequence of Pfam IDs ordered by genomic position, with an additional positional embedding learned from scratch.
+We leverage an methodology adapted from \citet{vaswani2017attention}, with the modification that attention is restricted to a 64-token local window because BGCs longer than that are rare in the training set.
+Hyperparameters were transferrred from preliminary runs on a held-out 10\% split.
+
+In the realm of biosynthetic gene cluster classification prior work has relied on bag-of-Pfam features fed into linear classifiers, an approach that, while interpretable in the sense that the contribution of each Pfam family to the final prediction can be read off the weight vector directly, scales poorly to the long-tail of rare BGC classes.
+Recent neural approaches (Liu et al., 2024) report higher accuracy on common classes but degrade sharply in the long tail.
+Liu (2024) attribute this to class-imbalanced training rather than model capacity.
+
+\section{Results}
+\label{sec:results}
+
+We observed Macro-F1 of 0.78 on the standard MIBiG split, compared to 0.71 for the bag-of-Pfam baseline.
+The 7-point gap implies that learned token interactions, not surface frequencies, drive classification on the rare-class tail.
+
+Not just better. Better and faster: a single forward pass takes 12\,ms on a single A100, versus 340\,ms for the antiSMASH-based pipeline used as an external comparison.
+
+% Reviewer R2 wrote: "Section 3's narrative is unclear; consider reorganizing around the architectural contribution rather than the dataset."
+
+\end{document}
