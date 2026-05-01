@@ -39,6 +39,7 @@ All agents run on `opus` and have `WebSearch` + `WebFetch`.
 
 | Command | Dispatches |
 |---|---|
+| `/paper-pipeline [slug] [stage]` | orchestrator — detects current stage from `working/` and runs the right agent; pauses at each checkpoint |
 | `/brainstorm-paper [slug]` | writing-brainstormer |
 | `/outline-paper [slug]` | outline-architect |
 | `/write-section [slug] [section-id]` | draft-writer |
@@ -46,6 +47,23 @@ All agents run on `opus` and have `WebSearch` + `WebFetch`.
 | `/polish-paper [slug]` | prose-polisher |
 
 You can also invoke any agent directly in main session without a command — the skills load identically.
+
+## Suggested Pipeline
+
+The full flow is **brainstorm → outline → draft → review → polish**. Each stage produces a file in `papers/<slug>/working/` that the next stage consumes; the user owns the decisions between stages.
+
+| # | Stage | Agent | Produces | You decide before this stage |
+|---|---|---|---|---|
+| 1 | brainstorm | `writing-brainstormer` | `findings.md` | repo path |
+| 2 | outline    | `outline-architect`    | `outline.md`  | thesis, target venue, word budget |
+| 3 | draft      | `draft-writer` (per section, looped) | `draft-sections/<id>.tex` | section order; you assemble `draft.tex` |
+| 4 | review     | `peer-reviewer`        | `review.md`   | review depth; optional reviewer-persona focus |
+| 5 | polish     | `prose-polisher`       | `polished.tex` + `polish-changelog.md` | which reviewer comments to act on; scope |
+
+Two ways to drive it:
+
+- **Step by step** — run the per-stage command for each stage (`/brainstorm-paper`, `/outline-paper`, …). Most explicit; nothing happens you didn't ask for.
+- **Orchestrator** — run `/paper-pipeline <slug>`. It detects which artifacts already exist and starts at the earliest missing stage, or starts at `[stage]` if you pass one explicitly. After each stage it stops, summarizes, and tells you what's next — it never auto-advances. Re-run later to resume from wherever you left off.
 
 ## File Conventions
 
@@ -100,7 +118,7 @@ git clone <this-repo> ~/.claude/plugins/paper-writer
 1. **Skills hold procedure.** Agents are thin. Procedure is shareable between main session and subagents.
 2. **One responsibility per agent.** New responsibility → new skill or new agent, never bolted on.
 3. **Files are the message-passing medium.** Subagents communicate via `papers/<slug>/working/`.
-4. **The user is the integration layer.** No `/full-pipeline`; you drive the checkpoints.
+4. **The user drives the checkpoints.** The `/paper-pipeline` orchestrator suggests the next stage and dispatches agents, but it never auto-advances past a decision point (thesis, section order, which reviewer comments to act on). The user is still the integration layer; the orchestrator just removes the "which command do I run next" friction.
 
 ## Known Limitations
 
